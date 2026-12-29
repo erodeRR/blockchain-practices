@@ -1,0 +1,60 @@
+PART D1 - LOCAL DEPLOYMENT TRACE
+Blockchain Assignment 2 | Student ID: 240067
+============================================================
+Network: default
+Chain ID: 31337
+Contract: WorkshopBooking (baseline storage version)
+Contract address: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Owner address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Student A address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Student B address: 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
+Constructor arguments: C=11, P=4
+
+DEPLOYMENT TRANSACTION
+Transaction hash: 0x2b0f96ed9e346e127dfefeec37f9e2091b4629542a77a025b892e51ce53ed969
+gasUsed: 973077
+
+INITIAL STATE
+Student A credits: 0
+Student A seats: 0
+totalBooked: 0
+availableSeats: 11
+
+OPERATION 1 - OWNER GRANTS STUDENT A THREE SEAT-PRICES
+Transaction hash: 0x1c50ccb25d7a0e44ffb30510d2dc1e7a26c09e371589b6e75c0686b1d9ee436e
+gasUsed: 48588
+Event: CreditsGranted(0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 12)
+State after grantCredits:
+Student A credits: 12
+Student A seats: 0
+totalBooked: 0
+availableSeats: 11
+
+OPERATION 2 - STUDENT A BOOKS TWO SEATS
+Transaction hash: 0xf73f5674050bc7802165db8a63889ee35dcad1d9c124685018c166d43ca56851
+gasUsed: 78634
+Event: SeatsBooked(0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 2, 8)
+State after book(2):
+Student A credits: 4
+Student A seats: 2
+totalBooked: 2
+availableSeats: 9
+
+OPERATION 3 - STUDENT A CANCELS ONE SEAT
+Transaction hash: 0x757d2aeab86c6c019384a2112cd66c0266fa8b749772cbef954318ae784a82f4
+gasUsed: 42011
+Event: SeatsCancelled(0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 1, 4)
+State after cancel(1):
+Student A credits: 8
+Student A seats: 1
+totalBooked: 1
+availableSeats: 10
+
+EXPECTED FINAL STATE
+Student A credits: 8
+Student A seats: 1
+totalBooked: 1
+availableSeats: 10
+Student B was not involved and should remain unchanged.
+
+NOTE: This is a local simulated EVM deployment. Accounts and balances are test-only.

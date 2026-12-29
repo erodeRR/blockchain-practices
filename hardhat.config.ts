@@ -5,5 +5,11 @@ export default defineConfig({
   plugins: [hardhatToolboxMochaEthers],
   solidity: {
     version: "0.8.39",
+    settings: {
+      optimizer: {
+        enabled: false,
+      },
+      evmVersion: "osaka",
+    },
   },
 });
