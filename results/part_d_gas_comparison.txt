@@ -1,0 +1,73 @@
+PART D2 - CONTROLLED GAS COMPARISON
+Blockchain Assignment 2 | Student ID: 240067
+============================================================
+Network: default
+Chain ID: 31337
+Compiler: Solidity 0.8.39
+Optimizer: disabled (same for both versions)
+EVM target: Osaka (same for both versions)
+Capacity C: 11
+Unit price P: 4
+Owner account: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Student A account: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Grant to Student A in each fresh deployment: 12 credits
+Measured operation: first book(1) after grant
+
+BASELINE VERSION (unitPrice in ordinary storage)
+contractName: WorkshopBooking
+contractAddress: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+ownerAddress: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+studentAAddress: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+constructorCapacity: 11
+constructorUnitPrice: 4
+grantAmount: 12
+deploymentTxHash: 0x2b0f96ed9e346e127dfefeec37f9e2091b4629542a77a025b892e51ce53ed969
+deploymentGasUsed: 973077
+grantTxHash: 0x1c50ccb25d7a0e44ffb30510d2dc1e7a26c09e371589b6e75c0686b1d9ee436e
+grantGasUsed: 48588
+book1TxHash: 0x57317f3f1d8722e476dd9f1c54442f054ef814f8045d24b5901fa22c5f0458fb
+book1GasUsed: 78634
+preBookCredits: 12
+preBookSeats: 0
+preBookTotalBooked: 0
+preBookAvailableSeats: 11
+postBookCredits: 8
+postBookSeats: 1
+postBookTotalBooked: 1
+postBookAvailableSeats: 10
+
+IMMUTABLE VERSION (unitPrice declared immutable)
+contractName: WorkshopBookingImmutable
+contractAddress: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+ownerAddress: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+studentAAddress: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+constructorCapacity: 11
+constructorUnitPrice: 4
+grantAmount: 12
+deploymentTxHash: 0x6f08420f2b5ea1fd37da39dd69ccdf50d8b9c7a91b7193f829397c4b54099749
+deploymentGasUsed: 969784
+grantTxHash: 0xe7965b31d7b50c572691222107611e407f86ba1c2f761c601d14b56920c9dfc7
+grantGasUsed: 48588
+book1TxHash: 0xd97173f77d1e641fec585376bf9fa3a784764a3bc68bd3349336fb25f78d074f
+book1GasUsed: 76534
+preBookCredits: 12
+preBookSeats: 0
+preBookTotalBooked: 0
+preBookAvailableSeats: 11
+postBookCredits: 8
+postBookSeats: 1
+postBookTotalBooked: 1
+postBookAvailableSeats: 10
+
+COMPARISON
+Baseline book(1) gasUsed: 78634
+Immutable book(1) gasUsed: 76534
+Absolute difference: 2100
+Percentage change (immutable vs baseline): -2.6706%
+Formula: (immutableBookGas - baselineBookGas) / baselineBookGas * 100
+A negative percentage means the immutable version used less gas for book(1).
+A positive percentage means the immutable version used more gas for book(1).
+
+Both versions were freshly deployed using the same local network, accounts, constructor values,
+compiler version, optimizer setting, EVM target and initial booking state.
+Deployment and grant transactions were setup operations; the comparison focuses on receipt gasUsed for book(1).
